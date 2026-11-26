@@ -1,0 +1,51 @@
+/* Identité visuelle Voltéo
+   Encre bleu nuit + papier chaud + un seul accent d'action (sarcelle profonde).
+   Le vert « volt » ne sert qu'en accent sur fond sombre. */
+:root {
+  --ink: #0e1a2b;
+  --ink-2: #17263b;
+  --ink-3: #24364f;
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --line: #e4e0d7;
+  --line-strong: #cfc9bd;
+  --text: #18212e;
+  --muted: #5a6472;
+  --on-ink: #eef2f6;
+  --on-ink-muted: #a9b6c6;
+
+  --accent: #0b7a6e;
+  --accent-hover: #08665c;
+  --accent-soft: #e3f2ef;
+  --volt: #d7f25c;
+
+  --pending-bg: #fff5d9;
+  --pending-line: #e8cf85;
+  --pending-text: #6e4c00;
+
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #116b3f;
+  --success-soft: #e6f4ec;
+
+  --font: 'Manrope Variable', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.15rem, 1rem + 0.5vw, 1.3rem);
+  --fs-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --fs-3xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgb(14 26 43 / 0.06);
+  --shadow: 0 1px 2px rgb(14 26 43 / 0.05), 0 8px 24px -12px rgb(14 26 43 / 0.18);
+
+  --container: 1180px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
