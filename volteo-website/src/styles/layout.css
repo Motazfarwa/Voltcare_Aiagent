@@ -53,6 +53,9 @@
 }
 
 @media (max-width: 960px) {
+  /* Le flou (backdrop-filter) ferait de l'en-tête le bloc conteneur du menu en position fixe :
+     le panneau serait alors réduit à la hauteur de l'en-tête. On le désactive sur mobile. */
+  .site-header { backdrop-filter: none; background: var(--paper); }
   .menu-toggle { display: inline-flex; }
   .site-header .site-header__cta { display: none; }
   .main-nav {
