@@ -1,0 +1,120 @@
+/**
+ * Guides techniques HYBRVOLT : contenu éditorial original et général.
+ * Aucun prix, garantie ou engagement commercial n'y est mentionné.
+ * Blocs : ['h2', texte] | ['p', texte] | ['list', [items]] | ['alert', texte]
+ */
+export const GUIDES = [
+  {
+    slug: 'reparer-ou-remplacer-batterie-hybride',
+    title: 'Réparer ou remplacer sa batterie hybride : comment décider',
+    excerpt: 'Reconditionnement de votre pack ou batterie de remplacement ? Les critères techniques et pratiques pour faire le bon choix.',
+    tag: 'Réparation',
+    date: '2026-11-26',
+    minutes: 4,
+    makers: ['toyota', 'lexus', 'honda'],
+    body: [
+      ['p', "Quand une batterie de traction faiblit, deux voies s'offrent à vous : la faire réparer ou la remplacer. Les deux sont légitimes. Le bon choix dépend de l'état de la batterie, de l'âge du véhicule et de vos priorités."],
+      ['h2', 'Quand la réparation est pertinente'],
+      ['list', [
+        'Seuls quelques modules présentent une capacité ou une tension anormale.',
+        'Le boîtier, la connectique et le système de ventilation sont en bon état.',
+        'Vous souhaitez conserver la batterie d’origine de votre véhicule.',
+      ]],
+      ['h2', 'Quand le remplacement s’impose'],
+      ['list', [
+        'La dégradation touche une grande partie des modules.',
+        'Le pack présente de la corrosion, une fuite ou des dommages mécaniques.',
+        'Vous visez la durée de vie la plus longue possible.',
+      ]],
+      ['h2', 'Le diagnostic, point de départ'],
+      ['p', "Seule une mesure bloc par bloc permet de savoir si la réparation a du sens. Un diagnostic lit les codes défaut, compare les tensions de chaque module et repère ceux qui décrochent sous charge."],
+      ['alert', "N'ouvrez jamais une batterie hybride vous-même : elle fonctionne à plusieurs centaines de volts."],
+    ],
+  },
+  {
+    slug: 'reconditionnement-batterie-hybride',
+    title: 'Reconditionnement de batterie hybride : les étapes en atelier',
+    excerpt: 'Démontage, test des modules, remplacement ciblé, rééquilibrage : ce qui se passe réellement pendant un reconditionnement.',
+    tag: 'Atelier',
+    date: '2026-11-26',
+    minutes: 4,
+    makers: ['toyota', 'lexus', 'peugeot'],
+    body: [
+      ['p', "Une batterie hybride est un assemblage de modules reliés en série. Quand un seul module faiblit, c'est tout le pack qui en souffre : le calculateur limite l'ensemble au niveau du plus faible."],
+      ['h2', '1. Mise en sécurité'],
+      ['p', "Le circuit haute tension est consigné selon une procédure stricte, puis la batterie est déposée et ouverte par un technicien habilité."],
+      ['h2', '2. Mesure de chaque module'],
+      ['p', "Chaque module est chargé, déchargé et mesuré. On compare sa capacité réelle et sa résistance interne à celles des autres."],
+      ['h2', '3. Remplacement ciblé'],
+      ['p', "Les modules hors tolérance sont remplacés par des modules de caractéristiques proches, afin que l'ensemble reste homogène."],
+      ['h2', '4. Rééquilibrage'],
+      ['p', "Plusieurs cycles amènent tous les modules au même état de charge. C'est cette étape qui conditionne la tenue du pack dans le temps."],
+      ['h2', '5. Remontage et essai'],
+      ['p', "Le pack est remonté, les codes défaut effacés et le véhicule testé sur route pour valider le comportement du système hybride."],
+    ],
+  },
+  {
+    slug: 'voyant-systeme-hybride-allume',
+    title: 'Voyant du système hybride allumé : que faire ?',
+    excerpt: 'Triangle d’alerte, message « vérifier le système hybride », code défaut : comment réagir sans paniquer et quelles informations noter.',
+    tag: 'Diagnostic',
+    date: '2026-11-26',
+    minutes: 3,
+    makers: ['toyota', 'lexus', 'honda', 'peugeot'],
+    body: [
+      ['p', "Un voyant du système hybride ne signifie pas forcément que la batterie est hors d'usage. Il indique que le calculateur a détecté une anomalie et enregistré un code défaut."],
+      ['h2', 'Les bons réflexes'],
+      ['list', [
+        'Notez le message exact affiché et les circonstances (démarrage, côte, forte chaleur…).',
+        'Observez le comportement : perte de puissance, mode dégradé, bruit de ventilateur.',
+        'Évitez les longs trajets tant que la cause n’est pas identifiée.',
+        'Faites lire les codes défaut par un professionnel équipé.',
+      ]],
+      ['h2', 'Ce que le code défaut indique'],
+      ['p', "Certains codes désignent directement la batterie de traction, d'autres un capteur de température, la ventilation ou l'onduleur. La lecture du code oriente le diagnostic, la mesure des modules le confirme."],
+      ['alert', "Si le véhicule passe en mode dégradé ou affiche une alerte rouge, arrêtez-vous dès que possible en sécurité."],
+    ],
+  },
+  {
+    slug: 'entretenir-batterie-hybride',
+    title: 'Entretenir sa batterie hybride : 5 gestes simples',
+    excerpt: 'Ventilation, utilisation régulière, chaleur : les habitudes qui ménagent votre batterie de traction au quotidien.',
+    tag: 'Entretien',
+    date: '2026-11-26',
+    minutes: 3,
+    makers: ['toyota', 'lexus', 'honda'],
+    body: [
+      ['p', "Une batterie hybride ne demande pas d'entretien au sens classique, mais quelques gestes limitent son échauffement et son vieillissement."],
+      ['h2', 'Les 5 gestes'],
+      ['list', [
+        'Gardez la grille d’aération de la batterie dégagée (souvent près de la banquette arrière).',
+        'Faites contrôler et nettoyer le ventilateur de batterie lors des révisions.',
+        'Évitez de laisser le véhicule immobilisé de longues semaines sans rouler.',
+        'Limitez les stationnements prolongés en plein soleil l’été.',
+        'Respectez le plan d’entretien du constructeur pour le système hybride.',
+      ]],
+      ['h2', 'Pourquoi la ventilation compte'],
+      ['p', "La chaleur accélère l'usure des modules. Une grille obstruée par un objet, des poils d'animaux ou de la poussière peut suffire à faire monter la température du pack."],
+    ],
+  },
+  {
+    slug: 'nimh-lithium-ion-batterie-hybride',
+    title: 'NiMH ou lithium-ion : reconnaître la technologie de sa batterie',
+    excerpt: 'Les deux chimies des batteries hybrides, leurs différences, et pourquoi on ne passe pas de l’une à l’autre sans précaution.',
+    tag: 'Technique',
+    date: '2026-11-26',
+    minutes: 3,
+    makers: ['toyota', 'honda'],
+    body: [
+      ['p', "La plupart des hybrides non rechargeables utilisent une batterie nickel-hydrure métallique (NiMH) ou lithium-ion (Li-ion). Les deux répondent au même besoin avec des compromis différents."],
+      ['h2', 'NiMH'],
+      ['p', "Technologie éprouvée, tolérante aux cycles partiels fréquents en usage hybride. Plus lourde et plus encombrante à énergie égale."],
+      ['h2', 'Lithium-ion'],
+      ['p', "Plus compacte et plus légère, mais exigeant une gestion électronique fine de la température et de la tension de chaque cellule."],
+      ['h2', 'Pas d’échange improvisé'],
+      ['p', "Calculateur, connectique, ventilation et fixations sont conçus pour une chimie et une tension précises. Certains modèles ont changé de technologie selon l'année ou la version : la référence exacte reste le seul juge."],
+    ],
+  },
+];
+
+export const getGuide = (slug) => GUIDES.find((g) => g.slug === slug) || null;
