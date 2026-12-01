@@ -1,0 +1,44 @@
+/* ============================================================
+   HYBRVOLT – identité visuelle
+   Univers « atelier haute tension » : graphite, acier clair, orange signal.
+   Angles nets, titres condensés en capitales, données techniques en mono.
+   ============================================================ */
+:root {
+  --graphite: #15171a;
+  --graphite-2: #23262b;
+  --graphite-3: #33373e;
+  --steel: #eef0f2;
+  --steel-2: #e2e5e9;
+  --white: #ffffff;
+  --line: #d6dae0;
+  --line-dark: #3b4048;
+  --text: #1b1e22;
+  --muted: #5d646e;
+  --on-dark: #f2f4f6;
+  --on-dark-muted: #a3aab4;
+
+  --signal: #ff5a1f; /* fond d'action – toujours avec texte graphite */
+  --signal-hover: #ff7442;
+  --signal-ink: #b93c0c; /* orange lisible sur fond clair (liens, accents texte) */
+  --signal-soft: #fff0e9;
+
+  --ok: #13703f;
+  --ok-soft: #e7f5ed;
+  --err: #b42318;
+  --err-soft: #fdecea;
+  --tbd-bg: #f1f3f6;
+  --tbd-line: #9aa3ae;
+  --tbd-text: #47505b;
+
+  --display: 'Archivo Variable', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
+  --body: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, 'Courier New', monospace;
+
+  --r: 3px;
+  --wrap: 1240px;
+  --pad: clamp(16px, 4vw, 40px);
+  --bar-h: 64px;
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --stripes: repeating-linear-gradient(-45deg, var(--signal) 0 10px, var(--graphite) 10px 20px);
+}
