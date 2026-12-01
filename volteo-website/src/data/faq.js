@@ -8,7 +8,7 @@ export const FAQ = [
     id: 'reference',
     category: 'Compatibilité',
     q: 'Comment savoir quelle batterie correspond à ma voiture ?',
-    a: "La marque, le modèle et l'année ne suffisent pas toujours : une même génération peut utiliser des batteries différentes. Le plus fiable est la référence inscrite sur l'étiquette de la batterie, complétée par le numéro VIN de la carte grise (case E). Indiquez-les dans votre demande de devis : la compatibilité est vérifiée avant toute commande.",
+    a: "La marque, le modèle et l'année ne suffisent pas toujours : une même génération peut utiliser des batteries différentes. Indiquez dans votre demande de devis l'immatriculation du véhicule (case A de la carte grise) ou son numéro VIN (case E) : nous identifions la batterie d'origine et vérifions la compatibilité avant toute commande.",
   },
   {
     id: 'signes',
@@ -60,7 +60,7 @@ export const FAQ = [
     id: 'devis',
     category: 'Devis',
     q: 'Comment obtenir un devis ?',
-    a: "Remplissez le formulaire de demande de devis en indiquant votre véhicule (marque, modèle, année) et, si possible, la référence de votre batterie. Plus les informations sont précises, plus la réponse est rapide et fiable.",
+    a: "Remplissez le formulaire de demande de devis en indiquant votre véhicule (marque, modèle, année) et, si possible, son immatriculation. Plus les informations sont précises, plus la réponse est rapide et fiable.",
   },
 ];
 

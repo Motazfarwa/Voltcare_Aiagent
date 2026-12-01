@@ -24,7 +24,7 @@ export default function Quote() {
     <>
       <Seo
         title="Devis batterie hybride en ligne"
-        description="Demandez un devis pour la batterie hybride de votre véhicule : indiquez marque, modèle, année et référence. Vérification de compatibilité avant commande."
+        description="Demandez un devis pour la batterie hybride de votre véhicule : marque, modèle, année et immatriculation. Compatibilité vérifiée avant toute commande."
         path="/devis/"
         jsonLd={[breadcrumbSchema(CRUMBS)]}
       />
@@ -44,8 +44,8 @@ export default function Quote() {
             <div className="card">
               <h2 style={{ fontSize: '1.05rem' }}>Ce qui se passe ensuite</h2>
               {[
-                ['document', 'Nous étudions votre demande', 'Véhicule, référence et symptômes.'],
-                ['search', 'Nous vérifions la compatibilité', 'Sur la référence ou le VIN fourni.'],
+                ['document', 'Nous étudions votre demande', 'Votre véhicule et les symptômes décrits.'],
+                ['search', 'Nous vérifions la compatibilité', 'À partir de l’immatriculation ou du VIN.'],
                 ['euro', 'Vous recevez une proposition', 'Options, prix, garantie et modalités.'],
               ].map(([icon, t, d]) => (
                 <div className="contact-line" key={t}>
@@ -55,9 +55,9 @@ export default function Quote() {
               ))}
             </div>
             <div className="card">
-              <h2 style={{ fontSize: '1.05rem' }}>Où trouver le VIN ?</h2>
+              <h2 style={{ fontSize: '1.05rem' }}>Où trouver ces informations ?</h2>
               <p style={{ margin: 0, fontSize: 'var(--fs-sm)', color: 'var(--muted)' }}>
-                Sur la carte grise, case <strong>E</strong>. Il compte 17 caractères et identifie précisément votre véhicule.
+                Sur la carte grise : l’immatriculation figure en case <strong>A</strong>, le numéro VIN (17 caractères) en case <strong>E</strong>.
               </p>
             </div>
           </aside>

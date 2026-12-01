@@ -82,6 +82,17 @@ Dès qu'un prix réel est renseigné, la fiche affiche le prix et les données s
 
 **Ajouter du contenu** : une nouvelle batterie dans `products.js` (et le véhicule dans `vehicles.js`) ou un article dans `articles.js` crée automatiquement la page, ses métadonnées, son JSON-LD et son entrée dans le sitemap.
 
+## Avis Google
+
+Composant `src/components/ui/GoogleReviews.jsx`, affiché sur l'accueil et la page À propos.
+
+- **Sans configuration** : lien « Voir les avis sur Google » vers la fiche Auto Hylec Center (aucun avis recopié).
+- **Avec `VITE_GOOGLE_MAPS_API_KEY` + `VITE_GOOGLE_PLACE_ID`** : jusqu'à 5 avis chargés en direct depuis l'API Google Places
+  (nom de l'auteur, note, texte, date), note moyenne, nombre d'avis, mention Google Maps, liens « Voir tous les avis » et « Laisser un avis ».
+  Les avis ne sont jamais stockés dans le site (conditions Google Maps Platform). Chargement uniquement quand la section devient visible.
+- Coût : le champ `reviews` relève du niveau tarifaire Places « Enterprise + Atmosphere » (facturation Google Cloud requise).
+  Vérifier la grille et le quota gratuit en vigueur avant activation. Restreindre la clé au domaine du site.
+
 ## Suivi Google (GA4 / Google Ads)
 
 Renseigner `VITE_GTM_ID` dans `.env`. Tant qu'il est vide, **aucun script Google n'est chargé**.

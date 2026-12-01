@@ -34,8 +34,8 @@ export default function CtaBand({
           </div>
           <ul className="cta-band__list">
             <li><Icon name="car" /> Marque, modèle et année du véhicule</li>
-            <li><Icon name="document" /> Numéro VIN (case E de la carte grise)</li>
-            <li><Icon name="battery" /> Référence de la batterie, si vous l’avez</li>
+            <li><Icon name="document" /> Immatriculation (case A de la carte grise)</li>
+            <li><Icon name="search" /> Numéro VIN, si vous l’avez (case E)</li>
           </ul>
         </div>
       </div>

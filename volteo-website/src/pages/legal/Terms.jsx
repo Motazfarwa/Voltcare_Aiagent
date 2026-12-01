@@ -28,7 +28,7 @@ export default function Terms() {
       <h2>3. Produits et compatibilité</h2>
       <p>
         Les caractéristiques des produits sont présentées sur chaque fiche. La compatibilité avec le véhicule du client est confirmée avant la commande, à
-        partir de la référence de la batterie d’origine ou du numéro VIN communiqué par le client.
+        partir de l’immatriculation ou du numéro VIN communiqués par le client.
       </p>
 
       <h2>4. Prix</h2>
