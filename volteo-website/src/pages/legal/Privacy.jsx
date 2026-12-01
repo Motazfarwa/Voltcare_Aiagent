@@ -20,7 +20,7 @@ export default function Privacy() {
       <p>Via les formulaires de contact et de devis, nous pouvons collecter :</p>
       <ul>
         <li>identité et coordonnées : nom, prénom, téléphone, e-mail, code postal ;</li>
-        <li>informations sur le véhicule : marque, modèle, année, numéro VIN, référence de batterie ;</li>
+        <li>informations sur le véhicule : marque, modèle, année, immatriculation, numéro VIN ;</li>
         <li>le contenu de votre message ;</li>
         <li>des données de navigation, uniquement si vous y consentez (mesure d’audience, publicité).</li>
       </ul>

@@ -27,7 +27,7 @@ export default function BrandPage() {
     {
       id: `${slug}-quelle`,
       q: `Comment choisir la batterie de ma ${brand.name} hybride ?`,
-      a: `Repérez votre modèle et son année dans le tableau ci-dessus, puis ouvrez la fiche correspondante. Une même génération de ${brand.name} peut toutefois utiliser plusieurs références : indiquez le VIN ou la référence de votre batterie dans la demande de devis pour une vérification avant commande.`,
+      a: `Repérez votre modèle et son année dans le tableau ci-dessus, puis ouvrez la fiche correspondante. Une même génération de ${brand.name} peut toutefois utiliser plusieurs références : indiquez l'immatriculation ou le VIN de votre véhicule dans la demande de devis pour une vérification avant commande.`,
     },
     ...faqById(['signes', 'neuve-reconditionnee', 'pose', 'livraison']),
   ];

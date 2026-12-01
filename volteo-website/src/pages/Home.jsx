@@ -8,6 +8,7 @@ import BrandGrid from '../components/catalog/BrandGrid.jsx';
 import ProductCard from '../components/catalog/ProductCard.jsx';
 import FaqList from '../components/ui/FaqList.jsx';
 import CtaBand from '../components/ui/CtaBand.jsx';
+import GoogleReviews from '../components/ui/GoogleReviews.jsx';
 import { productBySlug } from '../data/products.js';
 import { faqById } from '../data/faq.js';
 import { ARTICLES } from '../data/articles.js';
@@ -17,7 +18,7 @@ const FEATURED = ['prius-3', 'auris-2', 'yaris-3', 'ct-200h'].map(productBySlug)
 const HOME_FAQ = faqById(['reference', 'signes', 'neuve-reconditionnee', 'pose', 'garantie']);
 
 const BENEFITS = [
-  { icon: 'search', title: 'La bonne référence, vérifiée', text: 'Chaque demande est contrôlée sur la référence de la batterie et le VIN avant toute commande.' },
+  { icon: 'search', title: 'La bonne référence, vérifiée', text: 'Chaque demande est contrôlée à partir de l’immatriculation ou du VIN avant toute commande.' },
   { icon: 'layers', title: 'Des informations claires', text: 'Technologie, tension, années couvertes : l’essentiel est lisible sur chaque fiche.' },
   { icon: 'shield', title: 'Des garanties lisibles', text: 'Les conditions de chaque type de batterie sont présentées simplement, sans petites lignes.' },
   { icon: 'recycle', title: 'Une ancienne batterie recyclée', text: 'Les batteries usagées doivent rejoindre une filière de recyclage agréée.' },
@@ -25,7 +26,7 @@ const BENEFITS = [
 
 const STEPS = [
   { title: 'Sélectionnez votre véhicule', text: 'Marque, modèle et année : vous accédez à la fiche batterie correspondante.' },
-  { title: 'Nous confirmons la référence', text: 'Envoyez votre demande avec la référence ou le VIN : la compatibilité est vérifiée.' },
+  { title: 'Nous confirmons la référence', text: 'Envoyez votre demande avec l’immatriculation ou le VIN : nous vérifions la compatibilité.' },
   { title: 'Vous validez l’offre', text: 'Type de batterie, prix, garantie et modalités de remise vous sont présentés clairement.' },
   { title: 'Pose par un professionnel', text: 'La batterie est installée par un technicien habilité haute tension, selon les modalités convenues.' },
 ];
@@ -51,13 +52,13 @@ export default function Home() {
               Voltéo vous aide à identifier la batterie de traction de votre véhicule hybride, à comparer les options neuves et reconditionnées, puis à
               obtenir un devis clair.
             </p>
-            <div className="hero__actions">
-              <Link className="btn btn--volt" to="/batterie-hybride/">
-                Voir le catalogue <Icon name="arrowRight" size={18} />
+            <div className="hero__actions hero__actions--single">
+              <Link className="btn btn--volt btn--xl" to="/devis/" data-track="quote_cta">
+                Demander un devis <Icon name="arrowRight" size={22} />
               </Link>
-              <Link className="btn btn--ghost-light" to="/devis/">
-                Demander un devis
-              </Link>
+              <p className="hero__cta-note">
+                <Icon name="clock" size={16} /> Formulaire simple, 2 minutes suffisent
+              </p>
             </div>
             <ul className="hero__points">
               <li><Icon name="check" size={18} /> 7 marques couvertes</li>
@@ -119,6 +120,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <GoogleReviews />
 
       <section className="section section--ink" id="comment-ca-marche" aria-labelledby="steps-title">
         <div className="container">

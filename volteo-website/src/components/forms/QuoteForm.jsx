@@ -9,10 +9,9 @@ import { VEHICLES, vehiclesByBrand, formatYears } from '../../data/vehicles.js';
 import { productBySlug } from '../../data/products.js';
 
 const REQUESTS = [
-  { value: 'achat', label: 'Achat d’une batterie' },
+  { value: 'achat', label: 'Batterie haute tension' },
   { value: 'diagnostic', label: 'Diagnostic' },
-  { value: 'pose', label: 'Remplacement / pose' },
-  { value: 'autre', label: 'Autre question' },
+  { value: 'information', label: 'Demande d’information' },
 ];
 
 const OTHER = '__autre';
@@ -23,7 +22,7 @@ const INITIAL = {
   vehicle: '',
   modelOther: '',
   year: '',
-  reference: '',
+  plate: '',
   vin: '',
   product: '',
   name: '',
@@ -38,7 +37,8 @@ const SCHEMA = {
   brand: [rules.required('Choisissez la marque du véhicule.')],
   vehicle: [rules.required('Choisissez le modèle.')],
   modelOther: [(v, all) => (all.vehicle === OTHER && !String(v).trim() ? 'Précisez le modèle.' : null)],
-  year: [rules.required('Indiquez l’année.'), rules.year()],
+  year: [rules.required('Indiquez l’année du véhicule.'), rules.year()],
+  plate: [rules.plateFr()],
   vin: [rules.vin()],
   name: [rules.required('Indiquez votre nom.'), rules.minLength(2, 'Nom trop court.')],
   phone: [rules.required('Un numéro permet de vous rappeler rapidement.'), rules.phoneFr()],
@@ -105,8 +105,8 @@ export default function QuoteForm({ prefill }) {
       </fieldset>
 
       {product && (
-        <p className="notice notice--info" style={{ margin: 0 }}>
-          Fiche concernée : <strong>&nbsp;{product.name}</strong>
+        <p className="notice notice--info" style={{ margin: 0, alignItems: 'center' }}>
+          <span>Fiche concernée : <strong>{product.name}</strong></span>
           <button type="button" className="filters__reset" style={{ marginLeft: 'auto' }} onClick={() => setFields({ product: '' })}>
             Retirer
           </button>
@@ -135,7 +135,7 @@ export default function QuoteForm({ prefill }) {
             onChange={(e) => setFields({ vehicle: e.target.value, product: '' })}
             disabled={!values.brand}
           >
-            <option value="">{values.brand ? 'Choisir' : 'Marque d’abord'}</option>
+            <option value="">{values.brand ? 'Choisir' : 'Choisissez d’abord la marque'}</option>
             {models.map((v) => (
               <option key={v.id} value={v.id}>{v.name} ({formatYears(v.years)})</option>
             ))}
@@ -149,16 +149,16 @@ export default function QuoteForm({ prefill }) {
       </div>
 
       {values.vehicle === OTHER && (
-        <Field label="Précisez marque et modèle" error={errors.modelOther}>
+        <Field label="Précisez la marque et le modèle" error={errors.modelOther}>
           <input className="input" placeholder="ex. Toyota Corolla Touring Sports" {...bind('modelOther')} />
         </Field>
       )}
 
       <div className="form__row">
-        <Field label="Référence de la batterie" optional hint="Inscrite sur l’étiquette de la batterie.">
-          <input className="input" autoComplete="off" {...bind('reference')} />
+        <Field label="Immatriculation du véhicule" optional hint="Case A de la carte grise, par exemple AB-123-CD." error={errors.plate}>
+          <input className="input" autoComplete="off" maxLength={12} placeholder="AB-123-CD" style={{ textTransform: 'uppercase' }} {...bind('plate')} />
         </Field>
-        <Field label="Numéro VIN" optional hint="17 caractères, case E de la carte grise." error={errors.vin}>
+        <Field label="Numéro VIN" optional hint="17 caractères, en case E de la carte grise." error={errors.vin}>
           <input className="input" autoComplete="off" maxLength={20} style={{ textTransform: 'uppercase' }} {...bind('vin')} />
         </Field>
       </div>
@@ -176,12 +176,12 @@ export default function QuoteForm({ prefill }) {
         <Field label="E-mail" error={errors.email}>
           <input className="input" type="email" autoComplete="email" {...bind('email')} />
         </Field>
-        <Field label="Code postal" optional hint="Pour vous orienter vers la solution la plus proche." error={errors.postcode}>
+        <Field label="Code postal" optional hint="Pour vous proposer la solution la plus proche de chez vous." error={errors.postcode}>
           <input className="input tnum" inputMode="numeric" maxLength={5} autoComplete="postal-code" {...bind('postcode')} />
         </Field>
       </div>
 
-      <Field label="Symptômes ou précisions" optional hint="Voyant allumé, code défaut, kilométrage…">
+      <Field label="Votre message" optional hint="Symptômes, voyant allumé, code défaut, kilométrage…">
         <textarea className="textarea" {...bind('message')} />
       </Field>
 

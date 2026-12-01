@@ -30,6 +30,22 @@
 .page-hero--ink .eyebrow { color: var(--volt); }
 .hero__lead { font-size: var(--fs-lg); color: var(--on-ink-muted); max-width: 52ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+/* Accueil : un seul appel à l'action, mis en avant */
+.hero__actions--single { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 32px; }
+.hero__cta-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--on-ink-muted);
+}
+.hero__cta-note svg { color: var(--volt); }
+@media (max-width: 560px) {
+  .hero__actions--single { align-items: stretch; }
+  .hero__actions--single .btn--xl { width: 100%; }
+  .hero__cta-note { justify-content: center; }
+}
 .hero__points {
   display: flex;
   flex-wrap: wrap;
@@ -228,6 +244,34 @@
 .service-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: var(--fs-sm); }
 .service-card li { display: flex; gap: 8px; }
 .service-card li svg { color: var(--accent); flex-shrink: 0; margin-top: 4px; }
+
+/* ---------- À propos ---------- */
+.about-expertise { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.about-expertise__text p { color: var(--muted); max-width: 62ch; }
+.about-expertise__text h2 { margin-top: 8px; }
+.about-years {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 14px 20px 14px 16px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.about-years strong { font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--volt); }
+.about-years span { max-width: 18ch; font-size: var(--fs-sm); font-weight: 600; line-height: 1.35; }
+.about-strengths { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.about-strengths h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.about-commitments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.about-commitments li { display: flex; gap: 14px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.about-commitments svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
+.about-commitments h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.about-commitments p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+@media (max-width: 900px) {
+  .about-expertise { grid-template-columns: minmax(0, 1fr); }
+  .about-commitments { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
 
 /* ---------- 404 ---------- */
 .not-found { text-align: center; padding-block: clamp(64px, 10vw, 128px); }

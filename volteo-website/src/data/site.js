@@ -49,6 +49,20 @@ export const SITE = {
   social: {
     // Laisser vide tant que les comptes n'existent pas.
   },
+
+  /**
+   * Avis Google (fiche Google Maps de l'entreprise).
+   * Les avis sont chargés EN DIRECT depuis l'API officielle Google Places, uniquement si
+   * VITE_GOOGLE_MAPS_API_KEY et VITE_GOOGLE_PLACE_ID sont renseignés. Sans ces valeurs,
+   * le site affiche seulement un lien vers la fiche Google : aucun avis n'est recopié ni inventé.
+   */
+  google: {
+    listingName: 'Auto Hylec Center',
+    listingUrl:
+      'https://www.google.com/maps/place/Auto+Hylec+Center/@48.946146,2.1844601,17z/data=!3m1!4b1!4m6!3m5!1s0x47e66113f4910103:0x671991ef30ec7714!8m2!3d48.946146!4d2.187035!16s%2Fg%2F11yv3qjfdx',
+    apiKey: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GOOGLE_MAPS_API_KEY) || '',
+    placeId: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GOOGLE_PLACE_ID) || '',
+  },
 };
 
 /** Libellé affiché pour une donnée manquante. */

@@ -33,7 +33,7 @@ export default function ProductPage() {
     {
       id: 'p-compat',
       q: `Cette batterie est-elle compatible avec ma ${product.brandName} ${product.model} ?`,
-      a: `Cette fiche concerne les ${product.brandName} ${product.model} commercialisées entre ${product.years[0]} et ${product.years[1]}. La compatibilité définitive est confirmée sur la référence de votre batterie d’origine ou sur le numéro VIN, avant toute commande.`,
+      a: `Cette fiche concerne les ${product.brandName} ${product.model} commercialisées entre ${product.years[0]} et ${product.years[1]}. La compatibilité définitive est confirmée à partir de l’immatriculation ou du numéro VIN de votre véhicule, avant toute commande.`,
     },
     ...faqById(['neuve-reconditionnee', 'pose', 'garantie', 'echange', 'livraison']),
   ];
@@ -114,7 +114,7 @@ export default function ProductPage() {
             </p>
 
             <ul className="product__assurance">
-              <li><Icon name="checkCircle" size={18} /> Compatibilité vérifiée sur référence ou VIN avant commande</li>
+              <li><Icon name="checkCircle" size={18} /> Compatibilité vérifiée avant commande (immatriculation ou VIN)</li>
               <li><Icon name="truck" size={18} /> Livraison ou retrait : <Value value={SITE.commerce.delivery}>modalités à compléter</Value></li>
               <li><Icon name="swap" size={18} /> Reprise de l’ancienne batterie : <Value value={SITE.commerce.exchange}>conditions à compléter</Value></li>
               <li><Icon name="wrench" size={18} /> Pose par un professionnel habilité haute tension</li>
@@ -164,8 +164,8 @@ export default function ProductPage() {
               <div style={{ marginTop: 16 }}>
                 <Notice variant="info">
                   <p>
-                    <strong>Vérification obligatoire :</strong> une même génération peut utiliser plusieurs références. Indiquez le VIN (case E de la
-                    carte grise) ou la référence de votre batterie dans votre demande.
+                    <strong>Vérification obligatoire :</strong> une même génération peut utiliser plusieurs références de batterie. Indiquez
+                    l’immatriculation ou le VIN de votre véhicule (cases A et E de la carte grise) dans votre demande.
                   </p>
                 </Notice>
               </div>
@@ -176,8 +176,8 @@ export default function ProductPage() {
         <section className="product-section" aria-labelledby="prepare-title">
           <h2 id="prepare-title">Préparer votre demande</h2>
           <ol className="steps">
-            <li className="card step"><h3>Relevez le VIN</h3><p>Case E de la carte grise, 17 caractères.</p></li>
-            <li className="card step"><h3>Photographiez l’étiquette</h3><p>Si elle est visible sans démontage, la référence accélère la vérification.</p></li>
+            <li className="card step"><h3>Notez l’immatriculation</h3><p>Case A de la carte grise, par exemple AB-123-CD.</p></li>
+            <li className="card step"><h3>Ajoutez le VIN si possible</h3><p>Case E de la carte grise, 17 caractères : il facilite la vérification.</p></li>
             <li className="card step"><h3>Décrivez les symptômes</h3><p>Voyant, message d’alerte, code défaut, kilométrage.</p></li>
             <li className="card step"><h3>Envoyez la demande</h3><p><Link to={quoteLink}>Formulaire de devis</Link> pré-rempli avec ce modèle.</p></li>
           </ol>
