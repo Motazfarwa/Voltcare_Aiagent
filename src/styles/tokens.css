@@ -1,44 +1,51 @@
-/* ============================================================
-   HYBRVOLT – identité visuelle
-   Univers « atelier haute tension » : graphite, acier clair, orange signal.
-   Angles nets, titres condensés en capitales, données techniques en mono.
-   ============================================================ */
+/* Identité visuelle Voltéo
+   Encre bleu nuit + papier chaud + un seul accent d'action (sarcelle profonde).
+   Le vert « volt » ne sert qu'en accent sur fond sombre. */
 :root {
-  --graphite: #15171a;
-  --graphite-2: #23262b;
-  --graphite-3: #33373e;
-  --steel: #eef0f2;
-  --steel-2: #e2e5e9;
-  --white: #ffffff;
-  --line: #d6dae0;
-  --line-dark: #3b4048;
-  --text: #1b1e22;
-  --muted: #5d646e;
-  --on-dark: #f2f4f6;
-  --on-dark-muted: #a3aab4;
+  --ink: #0e1a2b;
+  --ink-2: #17263b;
+  --ink-3: #24364f;
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --line: #e4e0d7;
+  --line-strong: #cfc9bd;
+  --text: #18212e;
+  --muted: #5a6472;
+  --on-ink: #eef2f6;
+  --on-ink-muted: #a9b6c6;
 
-  --signal: #ff5a1f; /* fond d'action – toujours avec texte graphite */
-  --signal-hover: #ff7442;
-  --signal-ink: #b93c0c; /* orange lisible sur fond clair (liens, accents texte) */
-  --signal-soft: #fff0e9;
+  --accent: #0b7a6e;
+  --accent-hover: #08665c;
+  --accent-soft: #e3f2ef;
+  --volt: #d7f25c;
 
-  --ok: #13703f;
-  --ok-soft: #e7f5ed;
-  --err: #b42318;
-  --err-soft: #fdecea;
-  --tbd-bg: #f1f3f6;
-  --tbd-line: #9aa3ae;
-  --tbd-text: #47505b;
+  --pending-bg: #fff5d9;
+  --pending-line: #e8cf85;
+  --pending-text: #6e4c00;
 
-  --display: 'Archivo Variable', 'Arial Narrow', 'Roboto Condensed', Arial, sans-serif;
-  --body: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Consolas, 'Courier New', monospace;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --success: #116b3f;
+  --success-soft: #e6f4ec;
 
-  --r: 3px;
-  --wrap: 1240px;
-  --pad: clamp(16px, 4vw, 40px);
-  --bar-h: 64px;
-  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --font: 'Manrope Variable', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.15rem, 1rem + 0.5vw, 1.3rem);
+  --fs-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --fs-3xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
 
-  --stripes: repeating-linear-gradient(-45deg, var(--signal) 0 10px, var(--graphite) 10px 20px);
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 2px rgb(14 26 43 / 0.06);
+  --shadow: 0 1px 2px rgb(14 26 43 / 0.05), 0 8px 24px -12px rgb(14 26 43 / 0.18);
+
+  --container: 1180px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --header-h: 68px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

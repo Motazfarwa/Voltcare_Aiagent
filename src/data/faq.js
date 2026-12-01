@@ -1,73 +1,67 @@
 /**
- * FAQ HYBRVOLT. `tbd: true` = réponse dépendant d'une décision commerciale non encore prise.
- * Ces réponses ne sont pas publiées en données structurées.
+ * FAQ. `pending: true` = la réponse dépend d'une décision commerciale non encore prise :
+ * l'interface l'affiche avec un repère « Information à confirmer ».
+ * Les autres réponses sont d'ordre général et ne décrivent pas d'engagement commercial.
  */
 export const FAQ = [
   {
-    id: 'reparer-ou-remplacer',
-    topic: 'Réparation',
-    q: 'Vaut-il mieux réparer ou remplacer ma batterie hybride ?',
-    a: "Cela dépend de l'état réel des modules. Lorsque seuls quelques modules ont décroché, un reconditionnement peut redonner de la capacité à votre batterie d'origine. Si la dégradation est générale, ou si le boîtier et la connectique sont abîmés, le remplacement est plus pertinent. Le diagnostic permet de trancher.",
+    id: 'reference',
+    category: 'Compatibilité',
+    q: 'Comment savoir quelle batterie correspond à ma voiture ?',
+    a: "La marque, le modèle et l'année ne suffisent pas toujours : une même génération peut utiliser des batteries différentes. Indiquez dans votre demande de devis l'immatriculation du véhicule (case A de la carte grise) ou son numéro VIN (case E) : nous identifions la batterie d'origine et vérifions la compatibilité avant toute commande.",
   },
   {
-    id: 'reconditionnement',
-    topic: 'Réparation',
-    q: 'En quoi consiste le reconditionnement d’une batterie ?',
-    a: "La batterie est ouverte en sécurité, chaque module est testé, les modules faibles sont remplacés, puis l'ensemble est rééquilibré pour que tous les blocs travaillent au même niveau. Le pack est ensuite remonté et contrôlé sur le véhicule.",
+    id: 'signes',
+    category: 'Diagnostic',
+    q: 'Quels sont les signes d’une batterie hybride fatiguée ?',
+    a: "Les plus fréquents : un voyant ou un message d'alerte du système hybride, une consommation de carburant en hausse, un moteur thermique qui démarre plus souvent, une jauge de charge qui monte ou descend très vite, ou une baisse de puissance à l'accélération. Ces symptômes peuvent avoir d'autres causes : un diagnostic permet de les confirmer.",
   },
   {
-    id: 'identifier',
-    topic: 'Compatibilité',
-    q: 'Comment identifier la batterie de mon véhicule ?',
-    a: "Le plus fiable est la référence inscrite sur l'étiquette du pack, complétée par le numéro VIN (case E de la carte grise). Le modèle et l'année ne suffisent pas toujours : certaines générations ont connu plusieurs références.",
+    id: 'neuve-reconditionnee',
+    category: 'Produits',
+    q: 'Quelle différence entre une batterie neuve et une batterie reconditionnée ?',
+    a: "Une batterie neuve est composée uniquement de modules neufs. Une batterie reconditionnée est une batterie d'origine contrôlée, dont les modules faibles ont été remplacés et l'ensemble rééquilibré. Le reconditionné coûte généralement moins cher ; le neuf offre en principe une durée de vie plus longue. Les conditions exactes de chaque offre Voltéo sont précisées sur les fiches produits.",
   },
   {
-    id: 'symptomes',
-    topic: 'Diagnostic',
-    q: 'Quels symptômes doivent m’alerter ?',
-    a: "Un message d'alerte du système hybride, une consommation qui augmente, un moteur thermique qui tourne plus souvent, une jauge de charge très instable ou une perte de puissance. D'autres pannes peuvent produire ces signes : seul un diagnostic les confirme.",
-  },
-  {
-    id: 'habilitation',
-    topic: 'Installation',
-    q: 'Qui peut installer une batterie hybride ?',
-    a: "Uniquement un technicien habilité aux interventions sur véhicules électriques et hybrides : le pack fonctionne à plusieurs centaines de volts et l'intervention suit une procédure de consignation stricte.",
-  },
-  {
-    id: 'zones',
-    topic: 'Installation',
-    tbd: true,
-    q: 'Intervenez-vous partout en France ?',
-    a: "La vente en ligne vise toute la France. Les modalités d'installation et de réparation (atelier, interventions sur place, partenaires, zones couvertes) seront précisées ici.",
+    id: 'pose',
+    category: 'Pose',
+    q: 'Puis-je remplacer moi-même la batterie hybride ?',
+    a: "Ce n'est pas recommandé. Une batterie de traction fonctionne à plusieurs centaines de volts : son remplacement doit être réalisé par un professionnel habilité aux interventions sur véhicules électriques et hybrides, avec les équipements de protection adaptés.",
   },
   {
     id: 'garantie',
-    topic: 'Garantie',
-    tbd: true,
-    q: 'Quelle garantie pour une batterie neuve, reconditionnée ou réparée ?',
-    a: 'Les durées et conditions de garantie de chaque solution seront publiées ici et sur chaque fiche batterie.',
-  },
-  {
-    id: 'delais',
-    topic: 'Délais',
-    tbd: true,
-    q: 'Combien de temps dure une réparation ?',
-    a: "Les délais d'immobilisation et d'atelier seront indiqués ici dès qu'ils seront fixés.",
+    category: 'Garantie',
+    pending: true,
+    q: 'Quelle garantie accompagne les batteries Voltéo ?',
+    a: 'La durée et les conditions de garantie de chaque type de batterie seront indiquées ici et sur chaque fiche produit. Information à confirmer.',
   },
   {
     id: 'livraison',
-    topic: 'Livraison',
-    tbd: true,
-    q: 'Comment la batterie est-elle livrée ?',
-    a: 'Le transport des batteries haute tension est réglementé. Les modalités, délais et frais de livraison seront précisés ici.',
+    category: 'Livraison',
+    pending: true,
+    q: 'Livrez-vous partout en France ?',
+    a: 'Les modalités de livraison et de retrait (zones, délais, transporteur, frais) seront précisées ici. Les batteries haute tension sont des marchandises réglementées : leur transport suit des règles spécifiques. Information à confirmer.',
+  },
+  {
+    id: 'echange',
+    category: 'Échange standard',
+    pending: true,
+    q: 'Dois-je rendre mon ancienne batterie ?',
+    a: "Les conditions de reprise de l'ancienne batterie (échange standard, consigne éventuelle, état exigé) seront précisées ici. Information à confirmer.",
   },
   {
     id: 'paiement',
-    topic: 'Paiement',
-    tbd: true,
-    q: 'Quels moyens de paiement sont acceptés ?',
-    a: 'Les moyens de paiement seront listés ici dès leur mise en place.',
+    category: 'Paiement',
+    pending: true,
+    q: 'Quels moyens de paiement acceptez-vous ?',
+    a: 'Les moyens de paiement acceptés seront listés ici dès leur mise en place. Information à confirmer.',
+  },
+  {
+    id: 'devis',
+    category: 'Devis',
+    q: 'Comment obtenir un devis ?',
+    a: "Remplissez le formulaire de demande de devis en indiquant votre véhicule (marque, modèle, année) et, si possible, son immatriculation. Plus les informations sont précises, plus la réponse est rapide et fiable.",
   },
 ];
 
-export const faqPick = (...ids) => ids.map((id) => FAQ.find((f) => f.id === id)).filter(Boolean);
+export const faqById = (ids) => ids.map((id) => FAQ.find((f) => f.id === id)).filter(Boolean);

@@ -2,26 +2,21 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import App from './App.jsx';
-import { startAnalytics } from './lib/analytics.js';
-import './styles/main.css';
+import { initAnalytics } from './lib/analytics.js';
+import './styles/index.css';
 
-startAnalytics();
+initAnalytics();
 
-const root = document.getElementById('root');
-const tree = (
+const container = document.getElementById('root');
+const app = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
   </StrictMode>
 );
-// HTML pré-rendu pour CETTE URL → hydratation. Sinon (serveur de dev, ou hébergeur qui renvoie
-// le HTML d'une autre page pour une URL inconnue) → rendu neuf, sans erreur d'hydratation.
-const route = root.dataset.route;
-const matches = route === '*' || route === window.location.pathname;
-if (root.firstElementChild && matches) {
-  hydrateRoot(root, tree);
-} else {
-  root.textContent = '';
-  createRoot(root).render(tree);
-}
+
+// Page pré-rendue (production) : on « hydrate » le HTML existant.
+// Serveur de développement : la racine est vide, on rend normalement.
+if (container.firstElementChild) hydrateRoot(container, app);
+else createRoot(container).render(app);

@@ -1,33 +1,24 @@
 /**
- * Logo HYBRVOLT.
- * Monogramme : un « H » dont la barre centrale devient un éclair, dans un carré à coin coupé
- * (rappel des étiquettes « haute tension »). Mot-symbole en capitales condensées,
- * « VOLT » en orange signal.
+ * Logo Voltéo : un monogramme « V » dont la barre droite devient un éclair,
+ * suivi du nom. Le « é » est rendu dans la couleur d'accent.
  */
-export function Mark({ size = 36, dark = false }) {
+export default function Logo({ inverted = false, height = 30 }) {
+  const ink = inverted ? '#ffffff' : '#0e1a2b';
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M0 0h30l10 10v30H0z" fill={dark ? '#ff5a1f' : '#15171a'} />
-      <path d="M9 9h5v8.5l5.5-3.2-2.6 5.3H26V9h5v22h-5v-8.6l-5.4 3.1 2.5-5.1H14V31H9z" fill={dark ? '#15171a' : '#ff5a1f'} />
+    <svg height={height} viewBox="0 0 150 34" role="img" aria-label="Voltéo" style={{ width: 'auto' }}>
+      <rect x="0" y="1" width="32" height="32" rx="9" fill={inverted ? '#d7f25c' : '#0e1a2b'} />
+      <path d="M8 9l6.5 16h2.2L19 19.6h-3.6L20 9h-3.4l-3 8.3L10.8 9z" fill={inverted ? '#0e1a2b' : '#d7f25c'} />
+      <text
+        x="42"
+        y="25"
+        fill={ink}
+        fontFamily="'Manrope Variable', 'Segoe UI', system-ui, sans-serif"
+        fontSize="22"
+        fontWeight="800"
+        letterSpacing="-0.6"
+      >
+        Volt<tspan fill={inverted ? '#d7f25c' : '#0b7a6e'}>é</tspan>o
+      </text>
     </svg>
-  );
-}
-
-export default function Logo({ dark = false, height = 34 }) {
-  const ink = dark ? '#ffffff' : '#15171a';
-  return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }} aria-label="HYBRVOLT" role="img">
-      <Mark size={height} dark={dark} />
-      <svg height={height * 0.62} viewBox="0 0 132 26" aria-hidden="true" style={{ width: 'auto', overflow: 'visible' }}>
-        <text
-          x="0"
-          y="22"
-          style={{ fontFamily: "'Archivo Variable', 'Arial Narrow', Arial, sans-serif", fontStretch: '72%', fontWeight: 900, fontSize: 28, letterSpacing: '0.01em' }}
-          fill={ink}
-        >
-          HYBR<tspan fill="#ff5a1f">VOLT</tspan>
-        </text>
-      </svg>
-    </span>
   );
 }

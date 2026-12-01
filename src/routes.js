@@ -1,25 +1,26 @@
-import { MAKERS, BATTERIES } from './data/fleet.js';
-import { GUIDES } from './data/guides.js';
+import { BRANDS } from './data/brands.js';
+import { PRODUCTS } from './data/products.js';
+import { ARTICLES } from './data/articles.js';
 
-/** Toutes les URL publiques : source du pré-rendu et du sitemap.xml. */
-export function allRoutes() {
+/**
+ * Liste de toutes les URL publiques : utilisée pour le pré-rendu et le sitemap.xml.
+ * `priority` / `changefreq` alimentent le sitemap.
+ */
+export function getStaticRoutes() {
   return [
-    ['/', 1.0],
-    ['/batteries-hybrides/', 0.9],
-    ...MAKERS.map((m) => [`/batteries-hybrides/${m.slug}/`, 0.9]),
-    ...BATTERIES.map((b) => [b.url, 0.8]),
-    ['/trouver-ma-batterie/', 0.8],
-    ['/reparation-batterie-hybride/', 0.9],
-    ['/remplacement-batterie-hybride/', 0.9],
-    ['/diagnostic-batterie-hybride/', 0.7],
-    ['/devis/', 0.7],
-    ['/guides/', 0.6],
-    ...GUIDES.map((g) => [`/guides/${g.slug}/`, 0.6, g.date]),
-    ['/faq/', 0.6],
-    ['/a-propos/', 0.5],
-    ['/contact/', 0.5],
-    ['/mentions-legales/', 0.2],
-    ['/confidentialite/', 0.2],
-    ['/cgv/', 0.2],
-  ].map(([path, priority, lastmod]) => ({ path, priority, lastmod }));
+    { path: '/', priority: 1.0, changefreq: 'weekly' },
+    { path: '/batterie-hybride/', priority: 0.9, changefreq: 'weekly' },
+    ...BRANDS.map((b) => ({ path: `/batterie-hybride/${b.slug}/`, priority: 0.9, changefreq: 'weekly' })),
+    ...PRODUCTS.map((p) => ({ path: p.path, priority: 0.8, changefreq: 'weekly' })),
+    { path: '/services/', priority: 0.7, changefreq: 'monthly' },
+    { path: '/devis/', priority: 0.7, changefreq: 'monthly' },
+    { path: '/conseils/', priority: 0.6, changefreq: 'weekly' },
+    ...ARTICLES.map((a) => ({ path: `/conseils/${a.slug}/`, priority: 0.6, changefreq: 'monthly', lastmod: a.date })),
+    { path: '/faq/', priority: 0.6, changefreq: 'monthly' },
+    { path: '/a-propos/', priority: 0.5, changefreq: 'monthly' },
+    { path: '/contact/', priority: 0.5, changefreq: 'monthly' },
+    { path: '/mentions-legales/', priority: 0.2, changefreq: 'yearly' },
+    { path: '/politique-de-confidentialite/', priority: 0.2, changefreq: 'yearly' },
+    { path: '/cgv/', priority: 0.2, changefreq: 'yearly' },
+  ];
 }

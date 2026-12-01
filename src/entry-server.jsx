@@ -2,23 +2,24 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import App from './App.jsx';
-import { MetaContext, metaToHtml } from './seo/Meta.jsx';
-import { allRoutes } from './routes.js';
-import { COMPANY } from './data/company.js';
-import './styles/main.css';
+import { SeoContext, headToHtml } from './seo/Seo.jsx';
+import { getStaticRoutes } from './routes.js';
+import { SITE } from './data/site.js';
+import './styles/index.css';
 
+/** Rendu HTML d'une URL, utilisé par scripts/prerender.mjs. */
 export function render(url) {
-  const sink = { meta: null };
+  const collector = { head: null };
   const html = renderToString(
     <StrictMode>
-      <MetaContext.Provider value={sink}>
+      <SeoContext.Provider value={collector}>
         <StaticRouter location={url}>
           <App />
         </StaticRouter>
-      </MetaContext.Provider>
+      </SeoContext.Provider>
     </StrictMode>,
   );
-  return { html, head: sink.meta ? metaToHtml(sink.meta) : '', noindex: sink.meta?.noindex ?? false };
+  return { html, head: collector.head ? headToHtml(collector.head) : '', noindex: collector.head?.noindex ?? false };
 }
 
-export { allRoutes, COMPANY };
+export { getStaticRoutes, SITE };

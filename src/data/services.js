@@ -1,64 +1,58 @@
 /**
- * Services HYBRVOLT (confirmés par l'entreprise : vente, réparation/reconditionnement,
- * remplacement/pose, aide à la compatibilité, devis et assistance).
- * Les modalités pratiques (tarifs, délais, zones) restent à renseigner dans company.js.
+ * Services. `confirmed: false` = structure prête, offre non encore validée par l'entreprise.
+ * L'interface affiche un repère « Service à confirmer » tant que la valeur reste false.
  */
 export const SERVICES = [
   {
-    key: 'reparation',
-    slug: '/reparation-batterie-hybride/',
-    short: 'Réparer',
-    title: 'Réparation et reconditionnement',
-    pitch: 'Votre batterie d’origine est testée module par module, les éléments faibles remplacés, puis l’ensemble rééquilibré.',
-    icon: 'wrench',
-  },
-  {
-    key: 'remplacement',
-    slug: '/remplacement-batterie-hybride/',
-    short: 'Remplacer',
-    title: 'Remplacement et installation',
-    pitch: 'Dépose de l’ancienne batterie et pose de la nouvelle par un technicien habilité haute tension, puis contrôle du système.',
-    icon: 'swap',
-  },
-  {
-    key: 'vente',
-    slug: '/batteries-hybrides/',
-    short: 'Acheter',
+    slug: 'vente-batteries-hybrides',
     title: 'Vente de batteries hybrides',
-    pitch: 'Packs neufs ou reconditionnés pour les principales hybrides du marché, avec vérification de compatibilité.',
-    icon: 'cart',
+    icon: 'battery',
+    confirmed: false,
+    summary: 'Batteries de traction pour les principales marques hybrides, avec vérification de compatibilité avant commande.',
+    details: [
+      'Identification de la batterie à partir de votre véhicule et de sa référence',
+      'Choix entre plusieurs états selon disponibilité (neuve, reconditionnée)',
+      'Informations techniques claires sur chaque fiche',
+    ],
   },
   {
-    key: 'compatibilite',
-    slug: '/trouver-ma-batterie/',
-    short: 'Identifier',
-    title: 'Aide à la compatibilité',
-    pitch: 'Marque, modèle, année, VIN ou référence : nous identifions le pack exact avant toute commande.',
-    icon: 'target',
+    slug: 'echange-standard',
+    title: 'Échange standard',
+    icon: 'swap',
+    confirmed: false,
+    summary: "Remise de votre ancienne batterie lors de l'achat d'une batterie de remplacement, selon des conditions à définir.",
+    details: ['Conditions de reprise à préciser', 'État et référence de l’ancienne batterie à vérifier', 'Consigne éventuelle à préciser'],
   },
   {
-    key: 'assistance',
-    slug: '/devis/',
-    short: 'Conseiller',
-    title: 'Devis et assistance technique',
-    pitch: 'Un symptôme, un code défaut, un doute ? Décrivez la situation et recevez une réponse argumentée.',
-    icon: 'chat',
+    slug: 'diagnostic-batterie-hybride',
+    title: 'Diagnostic de batterie hybride',
+    icon: 'pulse',
+    confirmed: false,
+    summary: "Contrôle de l'état de la batterie pour confirmer qu'un remplacement est nécessaire avant d'engager une dépense.",
+    details: ['Lecture des codes défaut du système hybride', 'Analyse de l’équilibre des modules', 'Recommandation écrite'],
   },
-];
-
-export const REPAIR_STEPS = [
-  { t: 'Diagnostic d’entrée', d: 'Lecture des codes défaut et mesure des tensions de chaque bloc pour confirmer que la batterie est en cause.' },
-  { t: 'Démontage sécurisé', d: 'Mise hors tension selon la procédure haute tension, ouverture du pack et contrôle visuel des connexions.' },
-  { t: 'Test des modules', d: 'Chaque module est mesuré sous charge pour repérer ceux dont la capacité ou la résistance interne dérive.' },
-  { t: 'Remplacement ciblé', d: 'Les modules faibles sont remplacés par des modules de caractéristiques équivalentes.' },
-  { t: 'Rééquilibrage', d: 'Cycles de charge et de décharge pour aligner l’ensemble des modules sur un même niveau.' },
-  { t: 'Contrôle final', d: 'Remontage, effacement des codes, vérification du fonctionnement et essai routier.' },
-];
-
-export const INSTALL_STEPS = [
-  { t: 'Identification du pack', d: 'Vérification de la référence d’origine à partir du VIN ou de l’étiquette de la batterie.' },
-  { t: 'Choix de la solution', d: 'Batterie neuve, reconditionnée ou réparation de la vôtre, selon l’âge du véhicule et votre budget.' },
-  { t: 'Intervention habilitée', d: 'Consignation du circuit haute tension, dépose de l’ancien pack et pose du nouveau.' },
-  { t: 'Mise en service', d: 'Effacement des codes, contrôle du système hybride et essai routier.' },
-  { t: 'Ancienne batterie', d: 'Reprise et orientation vers une filière de recyclage agréée, selon les conditions convenues.' },
+  {
+    slug: 'remplacement-batterie-hybride',
+    title: 'Remplacement et pose',
+    icon: 'wrench',
+    confirmed: false,
+    summary: 'Pose de la batterie par un professionnel habilité haute tension (atelier ou réseau partenaire, à définir).',
+    details: ['Intervention par un technicien habilité', 'Contrôle du système après remplacement', 'Modalités et zones à préciser'],
+  },
+  {
+    slug: 'devis-batterie-hybride',
+    title: 'Devis personnalisé',
+    icon: 'document',
+    confirmed: true,
+    summary: 'Vous ne trouvez pas votre modèle ou vous avez un doute ? Décrivez votre véhicule et recevez une proposition adaptée.',
+    details: ['Formulaire simple en 2 minutes', 'Référence de batterie facultative', 'Réponse personnalisée'],
+  },
+  {
+    slug: 'assistance-technique',
+    title: 'Assistance technique',
+    icon: 'help',
+    confirmed: false,
+    summary: 'Conseils pour identifier votre batterie, comprendre un symptôme ou préparer une intervention.',
+    details: ['Aide à la lecture de la référence', 'Orientation selon les symptômes', 'Canaux de contact à préciser'],
+  },
 ];

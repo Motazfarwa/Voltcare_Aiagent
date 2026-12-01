@@ -1,73 +1,70 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
-import Fld from './Fld.jsx';
-import Glyph from '../ui/Glyph.jsx';
-import { Callout } from '../ui/Tbd.jsx';
-import { check, need, min, tel, mail, ticked } from './rules.js';
-import { sendRequest } from '../../lib/leads.js';
+import Field from './Field.jsx';
+import FormSuccess from './FormSuccess.jsx';
+import useForm from './useForm.js';
+import { rules } from './validation.js';
 
-const START = { nom: '', email: '', tel: '', objet: 'Question technique', message: '', rgpd: false };
+const SUBJECTS = ['Question sur une batterie', 'Compatibilité', 'Commande', 'Partenariat garage', 'Autre'];
+
+const INITIAL = { name: '', email: '', phone: '', subject: SUBJECTS[0], vehicle: '', message: '', consent: false };
+
 const SCHEMA = {
-  nom: [need('Indiquez votre nom.'), min(2, 'Nom trop court.')],
-  email: [need('Indiquez votre e-mail.'), mail],
-  tel: [tel],
-  message: [need('Écrivez votre message.'), min(10, 'Message trop court (10 caractères minimum).')],
-  rgpd: [ticked('Votre accord est nécessaire.')],
+  name: [rules.required('Indiquez votre nom.'), rules.minLength(2, 'Nom trop court.')],
+  email: [rules.required('Indiquez votre e-mail.'), rules.email()],
+  phone: [rules.phoneFr()],
+  message: [rules.required('Écrivez votre message.'), rules.minLength(10, 'Message trop court (10 caractères minimum).')],
+  consent: [rules.checked('Votre accord est nécessaire pour traiter le message.')],
 };
-const SUBJECTS = ['Question technique', 'Compatibilité d’une batterie', 'Suivi d’une demande', 'Partenariat garage', 'Autre'];
 
 export default function ContactForm() {
-  const [v, setV] = useState(START);
-  const [errs, setErrs] = useState({});
-  const [state, setState] = useState('edit');
-  const [res, setRes] = useState(null);
+  const f = useForm({ initial: INITIAL, schema: SCHEMA, type: 'contact' });
+  const { values, errors, bind } = f;
 
-  const bind = (k) => ({ value: v[k], onChange: (e) => setV({ ...v, [k]: e.target.value }) });
-
-  const submit = async (e) => {
-    e.preventDefault();
-    const found = check(v, SCHEMA);
-    setErrs(found);
-    if (Object.keys(found).length) {
-      setTimeout(() => e.target.querySelector('[aria-invalid="true"]')?.focus(), 0);
-      return;
-    }
-    setState('sending');
-    setRes(await sendRequest('contact', v));
-    setState('done');
-  };
-
-  if (state === 'done') {
-    return (
-      <div className="sent" role="status" style={{ padding: 0 }}>
-        <span className="sent__badge"><Glyph name="check" size={26} /> Message prêt</span>
-        {!res?.sent && <Callout tone="tbd"><p><strong>Démonstration :</strong> le message est valide mais n’a été transmis à personne.</p></Callout>}
-        <div><button type="button" className="btn btn--line btn--sm" onClick={() => { setV(START); setState('edit'); }}>Nouveau message</button></div>
-      </div>
-    );
+  if (f.status === 'done') {
+    return <FormSuccess result={f.result} title="Votre message est prêt" summary={`Merci ${values.name.split(' ')[0]}.`} onReset={f.reset} />;
   }
 
   return (
-    <form className="form-grid" noValidate onSubmit={submit} aria-label="Formulaire de contact">
-      <div className="form-row">
-        <Fld label="Nom et prénom" error={errs.nom}><input className="ctl" autoComplete="name" {...bind('nom')} /></Fld>
-        <Fld label="E-mail" error={errs.email}><input className="ctl" type="email" autoComplete="email" {...bind('email')} /></Fld>
+    <form className="form" noValidate onSubmit={f.onSubmit} ref={f.formRef} aria-label="Formulaire de contact">
+      <div className="form__row">
+        <Field label="Nom et prénom" error={errors.name}>
+          <input className="input" autoComplete="name" {...bind('name')} />
+        </Field>
+        <Field label="E-mail" error={errors.email}>
+          <input className="input" type="email" autoComplete="email" {...bind('email')} />
+        </Field>
       </div>
-      <div className="form-row">
-        <Fld label="Téléphone" optional error={errs.tel}><input className="ctl" type="tel" autoComplete="tel" {...bind('tel')} /></Fld>
-        <Fld label="Objet">
-          <select className="ctl" {...bind('objet')}>{SUBJECTS.map((s) => <option key={s}>{s}</option>)}</select>
-        </Fld>
+      <div className="form__row">
+        <Field label="Téléphone" optional error={errors.phone}>
+          <input className="input" type="tel" autoComplete="tel" inputMode="tel" {...bind('phone')} />
+        </Field>
+        <Field label="Sujet">
+          <select className="select" {...bind('subject')}>
+            {SUBJECTS.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </Field>
       </div>
-      <Fld label="Message" error={errs.message}><textarea className="ctl" {...bind('message')} /></Fld>
-      <div className={`fld${errs.rgpd ? ' bad' : ''}`}>
-        <label className="check">
-          <input type="checkbox" checked={v.rgpd} onChange={(e) => setV({ ...v, rgpd: e.target.checked })} aria-invalid={errs.rgpd ? true : undefined} />
-          <span>J’accepte que HYBRVOLT utilise ces informations pour me répondre (<Link to="/confidentialite/">confidentialité</Link>).</span>
+      <Field label="Véhicule concerné" optional hint="Marque, modèle et année.">
+        <input className="input" {...bind('vehicle')} />
+      </Field>
+      <Field label="Message" error={errors.message}>
+        <textarea className="textarea" {...bind('message')} />
+      </Field>
+      <div className={`field${errors.consent ? ' has-error' : ''}`}>
+        <label className="checkbox">
+          <input type="checkbox" checked={values.consent} {...bind('consent')} value={undefined} aria-invalid={errors.consent ? true : undefined} />
+          <span>
+            J’accepte que mes données soient utilisées pour répondre à mon message, conformément à la{' '}
+            <Link to="/politique-de-confidentialite/">politique de confidentialité</Link>.
+          </span>
         </label>
-        {errs.rgpd && <span className="fld__err">{errs.rgpd}</span>}
+        {errors.consent && <span className="field__error">{errors.consent}</span>}
       </div>
-      <div><button className="btn btn--signal" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Envoi…' : 'Envoyer'}</button></div>
+      <button className="btn btn--primary" type="submit" disabled={f.status === 'sending'}>
+        {f.status === 'sending' ? 'Vérification…' : 'Envoyer le message'}
+      </button>
     </form>
   );
 }

@@ -1,146 +1,222 @@
 import { Link } from 'react-router';
-import Meta from '../seo/Meta.jsx';
-import { ldBusiness, ldWebsite, ldFaq } from '../seo/ld.js';
-import Glyph from '../components/ui/Glyph.jsx';
-import QA from '../components/ui/QA.jsx';
-import QuoteStrip from '../components/ui/QuoteStrip.jsx';
-import HeroArt from '../components/home/HeroArt.jsx';
-import NeedTiles from '../components/home/NeedTiles.jsx';
-import SymptomChecker from '../components/home/SymptomChecker.jsx';
-import FinderBar from '../components/catalog/FinderBar.jsx';
-import MakerRows from '../components/catalog/MakerRows.jsx';
-import { REPAIR_STEPS } from '../data/services.js';
-import { GUIDES } from '../data/guides.js';
-import { BATTERIES, MAKERS } from '../data/fleet.js';
-import { faqPick } from '../data/faq.js';
+import Seo from '../seo/Seo.jsx';
+import { organizationSchema, websiteSchema, faqSchema } from '../seo/schema.js';
+import Icon from '../components/ui/Icon.jsx';
+import { Pending, Notice } from '../components/ui/Pending.jsx';
+import VehicleSelector from '../components/catalog/VehicleSelector.jsx';
+import BrandGrid from '../components/catalog/BrandGrid.jsx';
+import ProductCard from '../components/catalog/ProductCard.jsx';
+import FaqList from '../components/ui/FaqList.jsx';
+import CtaBand from '../components/ui/CtaBand.jsx';
+import GoogleReviews from '../components/ui/GoogleReviews.jsx';
+import { productBySlug } from '../data/products.js';
+import { faqById } from '../data/faq.js';
+import { ARTICLES } from '../data/articles.js';
+import { SITE } from '../data/site.js';
 
-const HOME_FAQ = faqPick('reparer-ou-remplacer', 'reconditionnement', 'identifier', 'habilitation', 'zones');
+const FEATURED = ['prius-3', 'auris-2', 'yaris-3', 'ct-200h'].map(productBySlug).filter(Boolean);
+const HOME_FAQ = faqById(['reference', 'signes', 'neuve-reconditionnee', 'pose', 'garantie']);
+
+const BENEFITS = [
+  { icon: 'search', title: 'La bonne référence, vérifiée', text: 'Chaque demande est contrôlée à partir de l’immatriculation ou du VIN avant toute commande.' },
+  { icon: 'layers', title: 'Des informations claires', text: 'Technologie, tension, années couvertes : l’essentiel est lisible sur chaque fiche.' },
+  { icon: 'shield', title: 'Des garanties lisibles', text: 'Les conditions de chaque type de batterie sont présentées simplement, sans petites lignes.' },
+  { icon: 'recycle', title: 'Une ancienne batterie recyclée', text: 'Les batteries usagées doivent rejoindre une filière de recyclage agréée.' },
+];
+
+const STEPS = [
+  { title: 'Sélectionnez votre véhicule', text: 'Marque, modèle et année : vous accédez à la fiche batterie correspondante.' },
+  { title: 'Nous confirmons la référence', text: 'Envoyez votre demande avec l’immatriculation ou le VIN : nous vérifions la compatibilité.' },
+  { title: 'Vous validez l’offre', text: 'Type de batterie, prix, garantie et modalités de remise vous sont présentés clairement.' },
+  { title: 'Pose par un professionnel', text: 'La batterie est installée par un technicien habilité haute tension, selon les modalités convenues.' },
+];
 
 export default function Home() {
   return (
     <>
-      <Meta
-        title="Batterie hybride : réparation, vente, remplacement – HYBRVOLT"
-        description="Batterie hybride à réparer ou à remplacer ? HYBRVOLT identifie le pack de votre Toyota, Lexus, Honda, Peugeot, DS ou Porsche et propose la bonne solution."
+      <Seo
+        title="Batterie hybride : vente et remplacement partout en France | Voltéo"
+        description="Trouvez la batterie hybride de votre Toyota, Lexus, Honda, Peugeot, Citroën, DS ou Porsche. Sélection par véhicule, fiches techniques claires et devis personnalisé."
         path="/"
-        schema={[ldBusiness(), ldWebsite(), ldFaq(HOME_FAQ)]}
+        jsonLd={[organizationSchema(), websiteSchema(), faqSchema(HOME_FAQ)]}
       />
 
-      <section className="hero" aria-labelledby="hero-h">
-        <div className="wrap hero__grid">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="container hero__inner">
           <div>
-            <span className="kicker">Spécialiste batteries de traction</span>
-            <h1 id="hero-h">Batterie hybride : <mark>réparer</mark> ou remplacer.</h1>
+            <span className="eyebrow">Batteries hybrides · France entière</span>
+            <h1 id="hero-title">
+              La batterie hybride qu’il faut à <em>votre</em> voiture.
+            </h1>
             <p className="hero__lead">
-              HYBRVOLT vend, répare et installe les batteries des véhicules hybrides partout en France. On commence par identifier votre pack, puis on choisit avec vous la
-              solution la plus pertinente.
+              Voltéo vous aide à identifier la batterie de traction de votre véhicule hybride, à comparer les options neuves et reconditionnées, puis à
+              obtenir un devis clair.
             </p>
-            <div className="hero__actions">
-              <Link className="btn btn--signal" to="/devis/">Demander un devis <Glyph name="arrow" size={18} /></Link>
-              <Link className="btn btn--line" to="/diagnostic-batterie-hybride/">Tester mes symptômes</Link>
+            <div className="hero__actions hero__actions--single">
+              <Link className="btn btn--volt btn--xl" to="/devis/" data-track="quote_cta">
+                Demander un devis <Icon name="arrowRight" size={22} />
+              </Link>
+              <p className="hero__cta-note">
+                <Icon name="clock" size={16} /> Formulaire simple, 2 minutes suffisent
+              </p>
             </div>
-            <ul className="hero__facts">
-              <li className="spec-chip spec-chip--hot">{MAKERS.length} constructeurs</li>
-              <li className="spec-chip">{BATTERIES.length} fiches batteries</li>
-              <li className="spec-chip">NiMH · Li-ion</li>
-              <li className="spec-chip">France entière</li>
+            <ul className="hero__points">
+              <li><Icon name="check" size={18} /> 7 marques couvertes</li>
+              <li><Icon name="check" size={18} /> Compatibilité vérifiée avant commande</li>
+              <li><Icon name="check" size={18} /> Devis personnalisé</li>
             </ul>
           </div>
-          <div className="hero__art"><HeroArt /></div>
+          <VehicleSelector />
         </div>
       </section>
 
-      <FinderBar />
-
-      <section className="band" aria-labelledby="needs-h">
-        <div className="wrap">
-          <div className="head-row">
-            <div>
-              <span className="kicker">Par où commencer</span>
-              <h2 id="needs-h">Que voulez-vous faire ?</h2>
-            </div>
-            <p className="intro" style={{ margin: 0 }}>Trois métiers, une même exigence : la bonne référence, et une intervention en sécurité.</p>
+      <section className="section" id="marques" aria-labelledby="brands-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Nos batteries</span>
+            <h2 id="brands-title">Choisissez la marque de votre véhicule</h2>
+            <p className="lead">Chaque marque dispose de sa page : modèles, générations, années et fiches batteries correspondantes.</p>
           </div>
-          <NeedTiles />
+          <BrandGrid />
         </div>
       </section>
 
-      <section className="band band--dark" aria-labelledby="sym-h">
-        <div className="wrap">
-          <div className="head-row">
+      <section className="section section--white" aria-labelledby="featured-title">
+        <div className="container">
+          <div className="section-head section-head--row">
             <div>
-              <span className="kicker">Auto-évaluation · 30 secondes</span>
-              <h2 id="sym-h">Votre batterie montre-t-elle des signes de fatigue ?</h2>
+              <span className="eyebrow">Les plus recherchées</span>
+              <h2 id="featured-title">Batteries hybrides populaires</h2>
             </div>
+            <Link className="link-arrow" to="/batterie-hybride/">
+              Tout le catalogue <Icon name="arrowRight" size={16} />
+            </Link>
           </div>
-          <SymptomChecker />
+          <div className="grid grid--4">
+            {FEATURED.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="band" aria-labelledby="makers-h">
-        <div className="wrap">
-          <div className="head-row">
-            <div>
-              <span className="kicker">Catalogue</span>
-              <h2 id="makers-h">Batteries par constructeur</h2>
-            </div>
-            <Link className="arrow-link" to="/batteries-hybrides/">Tout le catalogue <Glyph name="arrow" size={16} /></Link>
+      <section className="section" aria-labelledby="benefits-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">L’approche Voltéo</span>
+            <h2 id="benefits-title">Un achat technique, rendu simple</h2>
+            <p className="lead">Une batterie hybride est une pièce coûteuse et très spécifique. Notre rôle : vous éviter l’erreur de référence et les mauvaises surprises.</p>
           </div>
-          <MakerRows />
+          <div className="grid grid--2">
+            {BENEFITS.map((b) => (
+              <div className="card benefit" key={b.title}>
+                <span className="icon-chip"><Icon name={b.icon} size={22} /></span>
+                <div>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="band band--steel" aria-labelledby="flow-h">
-        <div className="wrap">
-          <div className="head-row">
-            <div>
-              <span className="kicker">Réparation en atelier</span>
-              <h2 id="flow-h">Ce qui arrive à votre batterie chez nous</h2>
-            </div>
-            <Link className="arrow-link" to="/reparation-batterie-hybride/">La réparation en détail <Glyph name="arrow" size={16} /></Link>
+      <GoogleReviews />
+
+      <section className="section section--ink" id="comment-ca-marche" aria-labelledby="steps-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Le parcours Voltéo</span>
+            <h2 id="steps-title">De votre véhicule à la batterie posée, en 4 étapes</h2>
           </div>
-          <ol className="flow">
-            {REPAIR_STEPS.map((s) => (
-              <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>
+          <ol className="steps">
+            {STEPS.map((s) => (
+              <li className="card step" key={s.title}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="band" aria-labelledby="guides-h">
-        <div className="wrap">
-          <div className="head-row">
-            <div>
-              <span className="kicker">Guides techniques</span>
-              <h2 id="guides-h">Comprendre avant de décider</h2>
-            </div>
-            <Link className="arrow-link" to="/guides/">Tous les guides <Glyph name="arrow" size={16} /></Link>
+      <section className="section" id="garanties" aria-labelledby="warranty-title">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Offres et garanties</span>
+            <h2 id="warranty-title">Neuve ou reconditionnée : à vous de choisir</h2>
+            <p className="lead">Deux familles de batteries, présentées avec leurs conditions. Les durées de garantie et les tarifs seront publiés ici.</p>
           </div>
-          <div className="guide-index">
-            {GUIDES.slice(0, 3).map((g) => (
-              <article className="guide-item" key={g.slug}>
-                <span className="guide-item__tag">{g.tag}</span>
-                <div>
-                  <h3><Link to={`/guides/${g.slug}/`}>{g.title}</Link></h3>
-                  <p>{g.excerpt}</p>
+          <div className="offer-grid">
+            {[
+              { label: 'Reconditionnée', title: 'L’option économique', text: 'Batterie d’origine contrôlée, modules faibles remplacés, ensemble rééquilibré.' },
+              { label: 'Neuve', title: 'L’option longévité', text: 'Batterie composée exclusivement de modules neufs.' },
+            ].map((o) => (
+              <div className="card offer-tier" key={o.label}>
+                <span className="offer-tier__label">{o.label}</span>
+                <h3>{o.title}</h3>
+                <p style={{ margin: 0, color: 'var(--muted)', fontSize: 'var(--fs-sm)' }}>{o.text}</p>
+                <dl>
+                  <div><dt>Garantie</dt><dd><Pending /></dd></div>
+                  <div><dt>Prix</dt><dd><Pending /></dd></div>
+                  <div><dt>Délai</dt><dd><Pending /></dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+          {!SITE.commerce.delivery && (
+            <div style={{ marginTop: 20 }}>
+              <Notice>
+                <p>Les conditions de livraison, de retrait et de reprise de l’ancienne batterie seront précisées prochainement.</p>
+              </Notice>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section className="section section--white" aria-labelledby="guides-title">
+        <div className="container">
+          <div className="section-head section-head--row">
+            <div>
+              <span className="eyebrow">Conseils</span>
+              <h2 id="guides-title">Comprendre sa batterie hybride</h2>
+            </div>
+            <Link className="link-arrow" to="/conseils/">
+              Tous les conseils <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
+          <div className="grid grid--3">
+            {ARTICLES.slice(0, 3).map((a) => (
+              <article className="card article-card" key={a.slug}>
+                <div className="article-card__meta">
+                  <span className="badge">{a.category}</span>
+                  <span>{a.readingTime} min de lecture</span>
                 </div>
-                <span className="guide-item__time">{g.minutes} min</span>
+                <h3><Link to={`/conseils/${a.slug}/`}>{a.title}</Link></h3>
+                <p>{a.description}</p>
+                <span className="article-card__go">Lire l’article →</span>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="band band--steel" aria-labelledby="faq-h">
-        <div className="wrap" style={{ maxWidth: 960 }}>
-          <span className="kicker">Questions fréquentes</span>
-          <h2 id="faq-h">Avant de nous confier votre batterie</h2>
-          <QA items={HOME_FAQ} />
-          <p style={{ marginTop: 24 }}><Link className="arrow-link" to="/faq/">Toutes les questions <Glyph name="arrow" size={16} /></Link></p>
+      <section className="section" id="faq" aria-labelledby="faq-title">
+        <div className="container" style={{ maxWidth: 880 }}>
+          <div className="section-head">
+            <span className="eyebrow">Avant de commander</span>
+            <h2 id="faq-title">Questions fréquentes</h2>
+          </div>
+          <FaqList items={HOME_FAQ} />
+          <p style={{ marginTop: 20 }}>
+            <Link className="link-arrow" to="/faq/">
+              Toutes les questions <Icon name="arrowRight" size={16} />
+            </Link>
+          </p>
         </div>
       </section>
 
-      <QuoteStrip />
+      <CtaBand />
     </>
   );
 }
