@@ -13,7 +13,19 @@ export default function FormSuccess({ result, title, summary, onReset }) {
         <Icon name="checkCircle" size={24} /> {title}
       </h3>
       {summary && <p>{summary}</p>}
-      {!delivered && (
+      {delivered && result.reference && (
+        <p>
+          Référence de votre demande : <strong>{result.reference}</strong>
+        </p>
+      )}
+      {!delivered && result?.error && (
+        <Notice>
+          <p>
+            <strong>La demande n’a pas pu être transmise :</strong> {result.error}
+          </p>
+        </Notice>
+      )}
+      {!delivered && !result?.error && (
         <Notice>
           <p>
             <strong>Mode démonstration :</strong> le formulaire est valide, mais aucune donnée n’a été transmise. L’envoi réel sera activé lors du
